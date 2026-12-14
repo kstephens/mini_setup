@@ -17,12 +17,15 @@ _ms_prompt_command() {
   [[ $_e == 0 ]] && _ec=32 || _ec=31
   local _csi=$'\033['
   local _clr=$'\033[m'
+  local _pwd="${PWD/#$HOME/\~}"
+  # local _pwd_short="$(PROMPT_DIRTRIM=4 ps1='\w' echo "${ps1@P}")"
   printf '%s' " " \
+          "${_csi}0;" "$_pwd" "$clr" \
           "${_csi}33m" "#╭"                      "$_clr"   \
           "${_csi}${_ec}m" " $_e "               "$_clr"   \
           "${_csi}32m" "${_ms_prompt_user}"      "$_clr" @ \
           "${_csi}36m" "${_ms_prompt_hostname}"  "$_clr" : \
-          "${_csi}31m" "${PWD/#$HOME/\~}"        "$_clr" $'\n'
+          "${_csi}31m" "${_pwd}"        "$_clr" $'\n'
   PS1="\001${_csi}33m #╰ ${_clr}\002"
 }
 PROMPT_COMMAND=_ms_prompt_command
