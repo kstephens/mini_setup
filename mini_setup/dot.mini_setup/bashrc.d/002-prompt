@@ -12,14 +12,17 @@ _ms_prompt_reset() {
 }
 
 _ms_prompt_command() {
-  _ms_prompt_exitcode="$?"
-  if [[ $_ms_prompt_exitcode = 0 ]]
-  then
-    ms_prompt_exitcode=$'\033[32m'"${_ms_prompt_exitcode}"$'\033[m'
-  else
-    ms_prompt_exitcode=$'\033[31m'"${_ms_prompt_exitcode}"$'\033[m'
-  fi
-  echo -n $' \033[33m#\u256d\033[m ' "${ms_prompt_exitcode}" $'\033[32m' "${_ms_prompt_user}" $'\033[m@\033[36m' "${_ms_prompt_hostname}" $'\033[m:\033[31m' "${PWD/#$HOME/\~}" $'\033[m \n'
-  PS1=$' \033[33m#\u2570\033[m '
+  local _e="$?"
+  local _ec
+  [[ $_e == 0 ]] && _ec=32 || _ec=31
+  local _csi=$'\033['
+  local _clr=$'\033[m'
+  printf '%s' " " \
+          "${_csi}33m" "#╭"                      "$_clr"   \
+          "${_csi}${_ec}m" " $_e "               "$_clr"   \
+          "${_csi}32m" "${_ms_prompt_user}"      "$_clr" @ \
+          "${_csi}36m" "${_ms_prompt_hostname}"  "$_clr" : \
+          "${_csi}31m" "${PWD/#$HOME/\~}"        "$_clr" $'\n'
+  PS1="\001${_csi}33m #╰ ${_clr}\002"
 }
 PROMPT_COMMAND=_ms_prompt_command

@@ -4,7 +4,10 @@
 ms_root="$(realpath "$(dirname "$0")")"
 declare _ms_ignore= "$@"
 . "$ms_root"/lib/os.sh
+declare _ms_ignore= "$@"
 . "$ms_root"/lib/pkg.bash
+declare _ms_ignore= "$@"
+. "$ms_root/lib/$ms_distro.bash"
 declare _ms_ignore= "$@"
 
 set -xe
@@ -26,4 +29,4 @@ then
   cat "$ms_bin"/ms-bashrc-reload >> ~/.bashrc
 fi
 
-exec bash -i
+[[ -z "$command" ]] || exec $command
