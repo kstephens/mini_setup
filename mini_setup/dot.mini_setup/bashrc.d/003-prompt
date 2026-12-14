@@ -11,21 +11,33 @@ _ms_prompt_reset() {
   PROMPT_COMMAND="${MS_ORIG_PROMPT_COMMAND}"
 }
 
+_ms_sn=""
+
 _ms_prompt_command() {
   local _e="$?"
   local _ec
   [[ $_e == 0 ]] && _ec=32 || _ec=31
   local _csi=$'\033['
   local _clr=$'\033[m'
+  local _bel=$'\007'
   local _pwd="${PWD/#$HOME/\~}"
-  # local _pwd_short="$(PROMPT_DIRTRIM=4 ps1='\w' echo "${ps1@P}")"
+  local _title="$_pwd"
+  local _prefix _suffix
+  [[ -n "$_ms_sn" ]] && _title="[$_ms_sn] $_title" _suffix="${_csi}95m [$_ms_sn]${_clr}"
+    # local _pwd_short="$(PROMPT_DIRTRIM=4 ps1='\w' echo "${ps1@P}")"
   printf '%s' " " \
-          "${_csi}0;" "$_pwd" "$clr" \
-          "${_csi}33m" "#╭"                      "$_clr"   \
-          "${_csi}${_ec}m" " $_e "               "$_clr"   \
+          $'\033]0;' "$_title" $'\007' \
+          "${_csi}90m" "#╭"                      "$_clr"   \
+          "${_prefix}"                                     \
           "${_csi}32m" "${_ms_prompt_user}"      "$_clr" @ \
           "${_csi}36m" "${_ms_prompt_hostname}"  "$_clr" : \
-          "${_csi}31m" "${_pwd}"        "$_clr" $'\n'
-  PS1="\001${_csi}33m #╰ ${_clr}\002"
+          "${_csi}31m" "${_pwd}"                 "$_clr"   \
+          "${_csi}${_ec}m" " $_e"                "$_clr"   \
+          "${_suffix}"                           $'\n'
+  PS1="\001${_csi}90m #╰ ${_clr}\002"
 }
 PROMPT_COMMAND=_ms_prompt_command
+
+sn() {
+  _ms_sn="$*"
+}
