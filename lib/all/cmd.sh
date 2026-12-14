@@ -76,6 +76,14 @@ ms_pkg_names_alpine() {
 
 ######################
 
+ms_pkg_install_other() {
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  curl -LsSf https://rv.dev/install | sh
+  # curl -sSL https://get.rvm.io | bash
+}
+
+######################
+
 ms_distro_test() {
   distro="$1"; shift
   set -xe
