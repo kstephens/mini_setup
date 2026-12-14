@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+# set -x
+ms_root="$(realpath "$(dirname "$0")/..")"
+
+ms_d="$HOME/.mini_setup"
+ms_bin="$ms_d"/bin
+ms_bashrc_d="$ms_d"/bashrc.d
+
+. "$ms_root"/lib/vars.sh
+. "$ms_root"/lib/all/cmd.sh
+ms_load "$ms_root"/lib/all/*.sh
+ms_load "$ms_root"/lib/"$ms_distro"/*.sh
+ms_load "$ms_root"/lib/"$ms_distro"/platform-"$ms_platform"/*.sh
+
+[[ -n "$ms_debug" ]] && set -x
+
+ms "$@"

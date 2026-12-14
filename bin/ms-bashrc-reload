@@ -1,0 +1,4 @@
+#!/bin/bash
+# mini_setup : BEGIN
+[[ -f ~/.mini_setup/bashrc ]] && . ~/.mini_setup/bashrc
+# mini_setup : END

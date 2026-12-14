@@ -1,0 +1,9 @@
+firmware-atheros
+firmware-brcm80211
+firmware-libertas
+firmware-mediatek
+firmware-realtek
+#linux-headers-rpi-2712
+#linux-headers-rpi-v8
+linux-libc-dev
+lsb-release
