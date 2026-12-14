@@ -1,5 +1,14 @@
 #!/bin/sh
 
+ms_as_root() {
+  test "$(id -u)" = 0 || exit 9
+}
+
+ms() {
+  local ms_cmd="$1"; shift
+  ms_"$ms_cmd" "$@"
+}
+
 ms_bootstrap() {
   "ms_bootstrap_$ms_distro" "$@"
 }

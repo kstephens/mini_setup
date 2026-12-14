@@ -9,8 +9,8 @@ ms_chromium_install() {
     cd ~/tmp
     git clone https://github.com/xesco/pivine.git
     cd pivine
-    sudo apt-get uninstall chromium chromium-common
-    sudo apt-get install libwidevinecdm0
+    sudo apt-get remove -y chromium chromium-common
+    sudo apt-get install -y libwidevinecdm0
     sudo ./install.sh -v
   )
   return $?
