@@ -6,7 +6,7 @@ ms_bash_exists=
 
 bash -c : && ms_bash_exists=1
 
-if grep -q "Debian" /etc/os-release
+if grep -qi "Debian" /etc/os-release
 then
   ms_debian=1
   ms_distro=debian
