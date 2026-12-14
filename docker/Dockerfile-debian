@@ -1,0 +1,17 @@
+# syntax#=#docker/dockerfile:1
+FROM debian:trixie-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN : ;\
+  set -xe ;\
+  apt-get update ;\
+  apt-get install -y --no-install-recommends ca-certificates curl etckeeper git bash ;\
+  apt-get upgrade -y ;\
+  apt-get clean ;\
+  :
+
+WORKDIR /mini_setup
+COPY docker/ /mini_setup
+
+CMD ["sh", "./docker-test.sh"]

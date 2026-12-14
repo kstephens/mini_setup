@@ -79,6 +79,6 @@ ms_distro_test() {
   distro="$1"; shift
   set -xe
   image="mini_setup-$distro"
-  docker build -t "$image" -f Dockerfile-$distro .
+  docker build -t "$image" -f docker/Dockerfile-$distro .
   docker run -it "$image" "$@"
 }
