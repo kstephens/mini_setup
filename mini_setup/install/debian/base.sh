@@ -6,6 +6,7 @@ ms_setup_boot_git() {
   (
     set -xe
     cd /boot
+    [[ ! -d .git ]] || exit 0
     git init .
     touch .gitignore
     git add .gitignore

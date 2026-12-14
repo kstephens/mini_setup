@@ -2,6 +2,7 @@
 
 ms_distro=UNKNOWN
 ms_debian=
+ms_alpine=
 ms_bash_exists=
 
 bash -c : && ms_bash_exists=1
@@ -16,6 +17,6 @@ then
   ms_alpine=1
   ms_distro=alpine
 else
-  echo "cannot determine os" >&2
+  echo "mini_setup: cannot determine OS" >&2
   exit 9
 fi
