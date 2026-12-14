@@ -3,8 +3,23 @@
 export TERM=xterm-256color
 _ms_prompt_user="$(id -un)"
 _ms_prompt_hostname="$(hostname)"
+
+: "${MS_ORIG_PS1:=$PS1}"
+: "${MS_ORIG_PROMPT_COMMAND:=$PROMPT_COMMAND}"
+_ms_prompt_reset() {
+  PS1="$MS_ORIG_PS1"
+  PROMPT_COMMAND="${MS_ORIG_PROMPT_COMMAND}"
+}
+
 _ms_prompt_command() {
-  echo -n $'\001 \033[33m#\u256d \033[32m'"${_ms_prompt_user}"$'\033m@\033[36m'"${_ms_prompt_hostname}"$'\033[m:\033[31m'"${PWD/#$HOME/\~}"$'\033m \002\n'
-  PS1=$' \033[33m#\u2570 \033[m '
+  _ms_prompt_exitcode="$?"
+  if [[ $_ms_prompt_exitcode = 0 ]]
+  then
+    ms_prompt_exitcode=$'\033[32m'"${_ms_prompt_exitcode}"$'\033[m'
+  else
+    ms_prompt_exitcode=$'\033[31m'"${_ms_prompt_exitcode}"$'\033[m'
+  fi
+  echo -n $' \033[33m#\u256d\033[m ' "${ms_prompt_exitcode}" $'\033[32m' "${_ms_prompt_user}" $'\033[m@\033[36m' "${_ms_prompt_hostname}" $'\033[m:\033[31m' "${PWD/#$HOME/\~}" $'\033[m \n'
+  PS1=$' \033[33m#\u2570\033[m '
 }
 PROMPT_COMMAND=_ms_prompt_command

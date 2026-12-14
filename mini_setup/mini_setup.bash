@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # mini_setup.bash
 
-. lib/os.sh
+ms_root="$(realpath "$(dirname "$0")")"
+declare _ms_ignore= "$@"
+. "$ms_root"/lib/os.sh
+. "$ms_root"/lib/pkg.bash
+declare _ms_ignore= "$@"
 
 set -xe
 
@@ -10,9 +14,10 @@ ms_d="$HOME/.mini_setup"
 ms_bin="$ms_d"/bin
 ms_bashrc_d="$ms_d"/bashrc.d
 mkdir -p "$ms_d" "$ms_bin" "$ms_bashrc_d"
+
 mkdir -p tmp
 
-tar -C dot.mini_setup -cf - . | tar -C "$ms_d" -xvf -
+tar -C "$ms_root"/dot.mini_setup -cf - . | tar -C "$ms_d" -xvf -
 
 cd ~
 
