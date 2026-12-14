@@ -14,4 +14,4 @@ RUN : ;\
 WORKDIR /mini_setup
 COPY mini_setup /mini_setup
 
-CMD ["./mini_setup.sh", "command=bash -"]
+CMD ["./mini_setup.sh", "bash", "-"]

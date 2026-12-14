@@ -39,7 +39,6 @@ ANDROID_RUNTIME_ROOT=/apex/com.android.runtime ANDROID_DATA=/data ANDROID_TZDATA
 EOF
 }
 
-
 # Fix Chromium DRM
 # https://github.com/xesco/pivine
 ms_chromium_install() {

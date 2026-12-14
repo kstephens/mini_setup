@@ -1,7 +1,9 @@
 #!/bin/sh
 set -xe
 
-. lib/os.sh
-. lib/"$ms_distro".sh
+. lib/vars.sh
+. lib/all/cmd.sh
+. lib/"$ms_distro"/cmd.sh
 test -z "$ms_bash_exists" && ms_bootstrap bash
-exec bash ./mini_setup.bash "$@"
+bin/ms setup
+exec "$@"

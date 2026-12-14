@@ -1,6 +1,5 @@
 #!/bin/bash
 
-
 ms_setup_boot_git() {
   ms_as_root
   (

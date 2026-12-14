@@ -4,6 +4,7 @@ ms_distro=UNKNOWN
 ms_debian=
 ms_alpine=
 ms_bash_exists=
+ms_platform=UNKNOWN
 
 bash -c : && ms_bash_exists=1
 
@@ -19,4 +20,9 @@ then
 else
   echo "mini_setup: cannot determine OS" >&2
   exit 9
+fi
+
+if grep -q -i "raspberry pi" /proc/device-tree/model 2>/dev/null
+then
+  ms_platform=rpi
 fi
