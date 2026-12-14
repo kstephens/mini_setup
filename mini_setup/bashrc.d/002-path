@@ -1,5 +1,0 @@
-#!/bin/bash
-
-: "${MS_ORIG_PATH:=$PATH}"
-export MS_ORIG_PATH
-PATH="$HOME/.mini_setup/bin:$HOME/.local/bin:$MS_ORIG_PATH"

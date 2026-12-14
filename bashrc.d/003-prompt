@@ -20,7 +20,8 @@ _ms_prompt_command() {
   local _pwd="${PWD/#$HOME/\~}"
   local _title="$_pwd"
   local _user="${_csi}32m${_ms_prompt_user}${_clr}"
-  [[ "$_ms_prompt_user" == root ]] && _user="${_csi}31;5m${_ms_prompt_user}${_clr}"
+  # flash: 5m, red inverse: 41m
+  [[ "$_ms_prompt_user" == root ]] && _user="${_csi}41m${_ms_prompt_user}${_clr}"
   local _prefix _suffix
   [[ -n "$_ms_sn" ]] && _title="[$_ms_sn] $_title" _suffix="${_csi}95m [$_ms_sn]${_clr}"
     # local _pwd_short="$(PROMPT_DIRTRIM=4 ps1='\w' echo "${ps1@P}")"

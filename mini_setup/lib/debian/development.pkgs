@@ -1,8 +1,0 @@
-binutils
-binutils-common
-build-essential
-gcc
-g++
-gdb
-clang
-lldb

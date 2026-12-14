@@ -14,4 +14,4 @@ RUN : ;\
 WORKDIR /mini_setup
 COPY docker/ /mini_setup
 
-CMD ["sh", "./docker-test.sh"]
+CMD ["/bin/sh", "./docker-test.sh"]
