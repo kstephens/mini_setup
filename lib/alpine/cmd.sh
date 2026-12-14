@@ -13,10 +13,10 @@ ms_pkg_names_alpine() {
 }
 
 ms_bootstrap_alpine() {
-  set -e
-  sudo apk update
-  sudo apk add ca-certificates curl git etckeeper
-  sudo apk upgrade
-  sudo apk add "$@"
-  set +e
+  ms_as_root
+  set -ex
+  apk update
+  apk upgrade
+  apk add ca-certificates curl sudo git etckeeper "$@"
+  set +ex
 }

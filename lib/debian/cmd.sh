@@ -1,10 +1,12 @@
 #!/bin/bash
 
 ms_pkg_update_debian() {
+  export DEBIAN_FRONTEND=noninteractive
   sudo apt-get update "$@"
 }
 
 ms_pkg_install_debian() {
+  export DEBIAN_FRONTEND=noninteractive
   sudo apt-get install -y --no-install-recommends "$@"
 }
 
@@ -13,12 +15,13 @@ ms_pkg_names_debian() {
 }
 
 ms_bootstrap_debian() {
-  set -e
-  sudo apt-get update
-  sudo apt-get install -y --no-install-recommends ca-certificates curl git etckeeper
-  sudo apt-get upgrade -y
-  sudo apt-get install -y "$@"
-  set +e
+  ms_as_root
+  export DEBIAN_FRONTEND=noninteractive
+  set -ex
+  apt-get update
+  apt-get upgrade -y
+  apt-get install -y --no-install-recommends ca-certificates curl sudo git etckeeper "$@"
+  set +ex
 }
 
 ms_setup_boot_git() {

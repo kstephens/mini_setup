@@ -12,7 +12,6 @@ if grep -qi "Debian" /etc/os-release 2>/dev/null
 then
   ms_debian=1
   ms_distro=debian
-  export DEBIAN_FRONTEND=noninteractive
 elif grep -q "Alpine" /etc/os-release 2>/dev/null
 then
   ms_alpine=1

@@ -6,3 +6,6 @@ g++
 gdb
 clang
 lldb
+ruby-dev
+python3-dev
+ghostscript
