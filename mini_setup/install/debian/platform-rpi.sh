@@ -3,19 +3,6 @@
 # Set up Waydroid:
 # https://pimylifeup.com/raspberry-pi-waydroid/
 
-ms_chromium_install() {
-  (
-    set -xe
-    cd ~/tmp
-    git clone https://github.com/xesco/pivine.git
-    cd pivine
-    sudo apt-get remove -y chromium chromium-common
-    sudo apt-get install -y libwidevinecdm0
-    sudo ./install.sh -v
-  )
-  return $?
-}
-
 ms_waydroid_setup_kernel() {
   ms_as_root
 
@@ -50,4 +37,20 @@ In waydroid shell:
 ANDROID_RUNTIME_ROOT=/apex/com.android.runtime ANDROID_DATA=/data ANDROID_TZDATA_ROOT=/apex/com.android.tzdata ANDROID_I18N_ROOT=/apex/com.android.i18n sqlite3 /data/data/com.google.android.gsf/databases/gservices.db "select * from main where name = \"android_id\";"
 
 EOF
+}
+
+
+# Fix Chromium DRM
+# https://github.com/xesco/pivine
+ms_chromium_install() {
+  (
+    set -xe
+    cd ~/tmp
+    git clone https://github.com/xesco/pivine.git
+    cd pivine
+    sudo apt-get remove -y chromium chromium-common
+    sudo apt-get install -y libwidevinecdm0
+    sudo ./install.sh -v
+  )
+  return $?
 }

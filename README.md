@@ -1,8 +1,24 @@
+# mini_setup
 
-mini_setup
+## Setup
 
-Testing:
+Make a minor change to `~/.bashrc`.
+Installs into `~/.mini_setup`
+
 
 ```bash
-docker build -t mini_setup-debian . && docker run -it mini_setup-debian
+mkdir -p ~/.local
+cd ~/.local
+git clone https://github.com/kstephens/mini_setup.git
+cd mini_setup/mini_setup
+# May require sudo
+./mini_setup.sh # copy_dot_dir=1
+bash -
+```
+
+## Testing
+
+```bash
+bin/mini_setup test debian
+bin/mini_setup test alpine
 ```
