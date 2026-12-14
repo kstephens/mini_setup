@@ -1,0 +1,8 @@
+#!/bin/bash
+
+alias g=git
+alias c=cd
+alias k='kubectl'
+u() {
+  cd "../$*"
+}
