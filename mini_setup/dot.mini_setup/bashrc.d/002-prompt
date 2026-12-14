@@ -1,0 +1,10 @@
+#!/bin/bash
+
+export TERM=xterm-256color
+_ms_prompt_user="$(id -un)"
+_ms_prompt_hostname="$(hostname)"
+_ms_prompt_command() {
+  echo -n $'\001 \033[33m#\u256d \033[32m'"${_ms_prompt_user}"$'\033m@\033[36m'"${_ms_prompt_hostname}"$'\033[m:\033[31m'"${PWD/#$HOME/\~}"$'\033m \002\n'
+  PS1=$' \033[33m#\u2570 \033[m '
+}
+PROMPT_COMMAND=_ms_prompt_command
