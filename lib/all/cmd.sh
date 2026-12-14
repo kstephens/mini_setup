@@ -23,6 +23,7 @@ ms_setup() {
 
   ls -la "$ms_d/"
 
+  touch -f ~/.bashrc
   if ! grep -q 'mini_setup : BEGIN' ~/.bashrc
   then
     cat "$ms_bin"/ms-bashrc-reload >> ~/.bashrc
