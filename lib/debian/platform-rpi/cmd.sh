@@ -3,8 +3,8 @@
 # Set up Waydroid:
 # https://pimylifeup.com/raspberry-pi-waydroid/
 
-ms_waydroid_setup_kernel() {
-  ms_as_root
+ms_setup__waydroid__kernel() { #:
+  ms_running_as_root
 
   cat <<'EOF' >> /boot/firmware/config.txt
 
@@ -20,7 +20,7 @@ EOF
   echo "RUN: reboot"
 }
 
-ms_waydroid_install() {
+ms_setup__waydroid__install() { #:
   sudo curl -Sf https://repo.waydro.id/waydroid.gpg --output /usr/share/keyrings/waydroid.gpg
   echo "deb [signed-by=/usr/share/keyrings/waydroid.gpg] https://repo.waydro.id/ $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/waydroid.list
   sudo apt update
@@ -29,7 +29,8 @@ ms_waydroid_install() {
   waydroid prop set persist.waydroid.multi_windows true
 }
 
-ms_waydroid_setup_user() {
+#: INCOMPLETE
+ms_setup__waydroid__setup_user() { #:
   sudo waydroid shell
   cat <<"EOF"
 In waydroid shell:
@@ -39,9 +40,8 @@ ANDROID_RUNTIME_ROOT=/apex/com.android.runtime ANDROID_DATA=/data ANDROID_TZDATA
 EOF
 }
 
-# Fix Chromium DRM
-# https://github.com/xesco/pivine
-ms_chromium_install() {
+#: Fix Chromium DRM: https://github.com/xesco/pivine
+ms_install__chromium__install() { #:
   (
     set -xe
     cd ~/tmp

@@ -1,21 +1,21 @@
 #!/bin/bash
 
-ms_pkg_update_debian() {
+ms_pkg__update__debian() {
   export DEBIAN_FRONTEND=noninteractive
   sudo apt-get update "$@"
 }
 
-ms_pkg_install_debian() {
+ms_pkg__install__debian() {
   export DEBIAN_FRONTEND=noninteractive
   sudo apt-get install -y --no-install-recommends "$@"
 }
 
-ms_pkg_names_debian() {
+ms_pkg__names__debian() {
   sudo apt list --installed 2>/dev/null | cut -d/ -f1 | sort
 }
 
-ms_bootstrap_debian() {
-  ms_as_root
+ms_bootstrap__debian() {
+  ms_running_as_root
   export DEBIAN_FRONTEND=noninteractive
   set -ex
   apt-get update
@@ -24,8 +24,8 @@ ms_bootstrap_debian() {
   set +ex
 }
 
-ms_setup_boot_git() {
-  ms_as_root
+ms_setup__boot__git() {
+  ms_running_as_root
   (
     set -xe
     cd /boot

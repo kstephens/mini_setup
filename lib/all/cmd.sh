@@ -1,27 +1,23 @@
-#!/bin/sh
+#!/bin/bash
 
-ms_as_root() {
-  test "$(id -u)" = 0 || exit 9
+ms_subcommand() { #: prefix
+  eval "
+ms_${1} () {
+  subcommand=\"\${1:-$2}\"; shift
+  ms_${1}__\"\${subcommand:?}\" \"\$@\"
+}
+  "
 }
 
-ms() {
-  _ms_cmd="$1"; shift
-  ms_"$_ms_cmd" "$@"
-}
+#: Main entry.
+ms_subcommand "" _
 
-ms_run() {
-  echo "  # ms : RUN : $*" >&2
-  "$@"
-}
+ms____() { ms_help "$@"; }
 
-ms_load() {
-  for _ms_f in "$@"
-  do
-    . "$_ms_f" || :
-  done
-}
+ms_subcommand setup init
 
-ms_setup() {
+#: Initial setup.
+ms_setup__init() { #:
   mkdir -p ~/tmp tmp
 
   ms_bootstrap
@@ -37,70 +33,70 @@ ms_setup() {
   fi
 }
 
-ms_bootstrap() {
+#: Install a bootstrap package.
+ms_bootstrap() { #: PACKAGE ...
+  ms_or_die "ms_bootstrap__${ms_distro}" "$@"
+}
+
+ms_subcommand "pkg"
+
+#: Install a package.
+ms_pkg__install() { #: PACKAGE ...
   set -xe
-  "ms_bootstrap_$ms_distro" "$@"
+  ms_pkg__install__"$ms_distro" "$@"
   set +xe
 }
 
-ms_pkg() {
-  ms_cmd="$1"; shift
-  ms_pkg_"$ms_cmd" "$@"
-}
-
-ms_pkg_update() {
+#: Update package list.
+ms_pkg__update() { #:
   set -xe
-  ms_pkg_update_"$ms_distro" "$@"
+  ms_pkg__install__"$ms_distro" "$@"
   set +xe
 }
 
-ms_pkg_install() {
-  set -xe
-  ms_pkg_install_"$ms_distro" "$@"
-  set +xe
-}
-
-ms_pkg_names() {
-  ms_pkg_names_"$ms_distro" "$@"
+#: Print list of installed package names.
+ms_pkg__names() { #:
+  ms_pkg__names__"$ms_distro" "$@"
 }
 
 #############################################
 # placeholders
 
-ms_pkg_update_debian() {
+ms_pkg__update__debian() {
   :
 }
-ms_pkg_install_debian() {
+ms_pkg__install__debian() {
   :
 }
-ms_pkg_names_debian() {
+ms_pkg__names__debian() {
   :
 }
 
-ms_pkg_update_alpine() {
+ms_pkg__update__alpine() {
   :
 }
-ms_pkg_install_alpine() {
+ms_pkg__install__alpine() {
   :
 }
-ms_pkg_names_alpine() {
+ms_pkg__names__alpine() {
   :
 }
 
 ######################
 
-ms_pkg_install_other() {
+ms_subcommand pkg
+
+#: Install other tools:
+ms_pkg__install__other() { #:
   curl -LsSf https://astral.sh/uv/install.sh | sh
   curl -LsSf https://rv.dev/install | sh
   # curl -sSL https://get.rvm.io | bash
 }
 
-ms_pkg_set() {
-  ms_cmd="$1"; shift
-  ms_pkg_set_"$ms_cmd" "$@"
-}
+ms_subcommand pkg__set
 
-ms_pkg_set_list() {
+#: List contents of package sets.
+ms_pkg__set__list() { #: SET ...
   for c in "$@"
   do
     cat \
@@ -110,21 +106,101 @@ ms_pkg_set_list() {
   done | sed -E -e 's/^\s+|\s+$//g' -e 's/#.*//' -e '/^$/d' | sort -u
 }
 
-ms_pkg_set_install() {
-  ms_pkg_set_list "$@" |
+#: Install a package set.
+ms_pkg__set__install() { #: SET ...
+  ms_pkg__set__list "$@" |
   xargs echo |
-  while read pkgs
+  while read -r pkgs
   do
-    ms_pkg_install $pkgs
+    ms_pkg__install $pkgs
   done
 }
 
 ######################
 
-ms_distro_test() {
+ms_subcommand distro
+
+#: Test a distro.
+ms_distro__test() { #: DISTRO-NAME COMMAND ...
   distro="$1"; shift
-  set -xe
   image="mini_setup-$distro"
+  set -xe
   docker build -t "$image" -f docker/Dockerfile-$distro .
-  docker run -it --mount type=bind,src=.,dst=/root/.mini_setup "$image" "$@"
+  docker run --rm -it --mount type=bind,src=.,dst=/root/.mini_setup "$image" "$@"
+}
+
+######################
+
+
+#: Print help.
+ms_help() { #:
+  # set -x
+  if [ -z "$1" ]
+  then
+    ms_func_location $(compgen -A function ms_)
+  else
+    ms_func_location "ms_${*/ /__}"
+  fi |
+  sort -nk 3,2 |
+  # tee /dev/tty |
+  while read -r name line file
+  do
+    (( l_1 = line - 1 ))
+    (( l1 = line + 1 ))
+    args="$(sed -nE -e "${line}"'s~^.* #: (.+)$~\1~p' "$file")"
+    synopsis="$(sed -nE -e "${l_1}"'s~^\s*#: +(.+)$~\1~p' "$file")"
+    cmd="${name/#ms_/ms }"
+    cmd="${cmd//__/ }"
+    [ -z "$synopsis" ] && continue
+    cat "$file" | head -$l_1 | tac | sed -nE -e '/^$/q' -e 's~^ *#: (.*)~\1~p' | tac | (
+      if [ -z "$1" ]
+      then
+        read synopsis
+        printf $'%-40s | %s\n' "$cmd ${args^^}" "$synopsis"
+      else
+        cat
+      fi
+    )
+  done
+}
+
+# : Error if current user is not root.
+ms_running_as_root() {
+  test "$(id -u)" = 0 || msg_error "not running as root"
+}
+
+#: Load scripts.
+ms_load() { #: file ...
+  for _ms_f in "$@"
+  do
+    . "$_ms_f" || :
+  done
+}
+
+# Echo and run a command:
+ms_run() { # CMD ...
+  msg_log "RUN : $*"
+  "$@"
+}
+
+ms_or_die() { #: CMD ...
+  "$@" || ms_error "$*"
+}
+
+msg_error() { #: msg
+  msg_log "ERROR : $*" >&2
+  exit 9
+}
+
+msg_log() { #: msg
+  echo "  ### ms : $*" >&2
+}
+
+# Find the file and line of a function.
+ms_func_location() { # names ...
+  (
+    shopt -s extdebug
+    declare -F "$@"
+    shopt -u extdebug
+  )
 }
