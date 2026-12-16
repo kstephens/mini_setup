@@ -1,0 +1,25 @@
+# https://www.google.com/search?q=docker+container+timemachine&oq=docker+container+timemachine&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIICAEQABgWGB4yCggCEAAYogQYiQUyBwgDEAAY7wUyCggEEAAYgAQYogQyBwgFEAAY7wXSAQkxNzQ5OWowajeoAgCwAgA&sourceid=chrome&source=chrome.ob&ie=UTF-8
+services:
+  timemachine:
+    image: mbentley/timemachine:smb
+    container_name: timemachine
+    restart: unless-stopped
+    network_mode: host
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    tmpfs:
+      - /run/samba
+    volumes:
+      - /var/opt/timemachine:/opt/timemachine
+    environment:
+      - TM_USERNAME=timemachine
+      - TM_GROUPNAME=timemachine
+      - TM_UID=1000
+      - TM_GID=1000
+      - PASSWORD=your_secure_password
+      - SHARE_NAME=TimeMachine
+      - VOLUME_SIZE_LIMIT=1000G # Caps how much space Time Machine can claim
+      - SET_PERMISSIONS=true    # Ensures the container user owns the mounted folder
+
